@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voz Segura - Denúncia Anônima de Feminicídio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        .purple-gradient {
+            background: linear-gradient(135deg, #6b21a8 0%, #4c1d95 100%);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .safe-exit-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            margin-top: 4px;
+            transition: border-color 0.2s;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #7c3aed;
+            ring: 2px ring #ddd6fe;
+        }
+
+        .emergency-banner {
+            background-color: #fee2e2;
+            border-left: 4px solid #ef4444;
+            color: #b91c1c;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- Botão de Saída Rápida -->
+    <button onclick="safeExit()" class="safe-exit-btn bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-6 rounded-full shadow-lg flex items-center gap-2">
+        <i class="fas fa-running"></i> SAÍDA RÁPIDA (ESC)
+    </button>
+
+    <!-- Header / Nav -->
+    <nav class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center gap-2">
+                    <div class="w-10 h-10 purple-gradient rounded-lg flex items-center justify-center text-white">
+                        <i class="fas fa-shield-heart fa-lg"></i>
+                    </div>
+                    <span class="text-xl font-bold text-purple-900 tracking-tight">VOZ SEGURA</span>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#inicio" class="text-gray-600 hover:text-purple-700 font-medium">Início</a>
+                    <a href="#informacoes" class="text-gray-600 hover:text-purple-700 font-medium">Informações</a>
+                    <a href="#denuncia" class="text-purple-700 font-bold border-b-2 border-purple-700">Denunciar Agora</a>
+                </div>
+                <div class="md:hidden">
+                    <i class="fas fa-bars text-2xl text-purple-900"></i>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="inicio" class="purple-gradient text-white py-20 px-4">
+        <div class="max-w-4xl mx-auto text-center">
+            <h1 class="text-4xl md:text-6xl font-extrabold mb-6 leading-tight">Sua coragem pode salvar uma vida.</h1>
+            <p class="text-xl opacity-90 mb-10">Plataforma 100% anônima e segura para denúncias de violência contra a mulher e feminicídio.</p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#denuncia" class="bg-white text-purple-900 px-8 py-4 rounded-xl font-bold text-lg hover:bg-gray-100 transition shadow-xl">
+                    Fazer Denúncia Anônima
+                </a>
+                <a href="tel:180" class="bg-purple-500 bg-opacity-30 border-2 border-white border-opacity-30 px-8 py-4 rounded-xl font-bold text-lg hover:bg-opacity-40 transition">
+                    Ligar para o 180
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 py-12">
+        
+        <!-- Banner de Emergência -->
+        <div class="emergency-banner p-4 rounded-lg mb-12 flex items-start gap-4">
+            <i class="fas fa-exclamation-triangle mt-1"></i>
+            <div>
+                <p class="font-bold text-lg">Se houver risco imediato, ligue para a Polícia (190) agora!</p>
+                <p class="text-sm">Este site é para denúncias e relatos. Em casos de perigo atual, as autoridades de emergência devem ser acionadas via telefone.</p>
+            </div>
+        </div>
+
+        <!-- Section: Informações -->
+        <section id="informacoes" class="mb-20">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">Como funciona o sigilo?</h2>
+                <div class="w-20 h-1 bg-purple-600 mx-auto rounded"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 text-center">
+                    <div class="w-16 h-16 bg-purple-100 text-purple-600 rounded-full flex items-center justify-center mx-auto mb-6 text-2xl">
+                        <i class="fas fa-user-secret"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Identidade Protegida</h3>
+                    <p class="text-gray-600 leading-relaxed">Não coletamos seu IP, localização ou qualquer dado pessoal. Você permanece totalmente invisível.</p>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 text-center">
+                    <div class="w-16 h-16 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center mx-auto mb-6 text-2xl">
+                        <i class="fas fa-history"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Sem Rastros</h3>
+                    <p class="text-gray-600 leading-relaxed">Instruímos sobre como limpar seu histórico e oferecemos o botão de saída rápida para sua segurança.</p>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 text-center">
+                    <div class="w-16 h-16 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-6 text-2xl">
+                        <i class="fas fa-gavel"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Encaminhamento</h3>
+                    <p class="text-gray-600 leading-relaxed">As denúncias são enviadas diretamente para os órgãos competentes e redes de proteção à mulher.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Formulário de Denúncia -->
+        <section id="denuncia" class="max-w-3xl mx-auto">
+            <div class="glass-card p-8 md:p-12 rounded-3xl shadow-2xl border-t-8 border-purple-600">
+                <div class="mb-10">
+                    <h2 class="text-3xl font-bold text-gray-900 mb-2">Relatório de Denúncia</h2>
+                    <p class="text-gray-500">Preencha o máximo de informações que souber. Campos com * são recomendados.</p>
+                </div>
+
+                <form id="reportForm" class="space-y-6">
+                    <!-- Localização -->
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700">Estado</label>
+                            <select class="form-input bg-white" required>
+                                <option value="">Selecione...</option>
+                                <option>Acre</option>
+                                <option>Alagoas</option>
+                                <!-- Adicionar outros estados aqui -->
+                                <option>São Paulo</option>
+                                <option>Rio de Janeiro</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700">Cidade *</label>
+                            <input type="text" class="form-input" placeholder="Nome da cidade" required>
+                        </div>
+                    </div>
+
+                    <!-- Endereço aproximado -->
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700">Endereço do Ocorrido (ou ponto de referência)</label>
+                        <input type="text" class="form-input" placeholder="Rua, bairro ou local conhecido">
+                    </div>
+
+                    <!-- Sobre o Agressor -->
+                    <div class="bg-purple-50 p-6 rounded-xl space-y-4">
+                        <h4 class="font-bold text-purple-900 flex items-center gap-2">
+                            <i class="fas fa-user-ninja"></i> Dados do Agressor
+                        </h4>
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-gray-500 uppercase">Nome ou Apelido</label>
+                                <input type="text" class="form-input" placeholder="Como ele é conhecido">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-gray-500 uppercase">Grau de Relacionamento</label>
+                                <select class="form-input bg-white">
+                                    <option value="">Selecione...</option>
+                                    <option>Marido/Companheiro</option>
+                                    <option>Ex-marido/Ex-companheiro</option>
+                                    <option>Namorado</option>
+                                    <option>Familiar</option>
+                                    <option>Conhecido</option>
+                                    <option>Desconhecido</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Relato Detalhado -->
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700">Descrição dos fatos *</label>
+                        <textarea class="form-input h-40" placeholder="Descreva o que aconteceu, se há ameaças constantes, uso de armas ou se há crianças no local..." required></textarea>
+                        <p class="text-xs text-gray-400 mt-2 italic">Atenção: Não inclua dados que possam te identificar se deseja manter o anonimato absoluto.</p>
+                    </div>
+
+                    <!-- Evidências -->
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700">Há evidências físicas ou digitais? (Fotos, Prints, Áudios)</label>
+                        <div class="mt-2 flex items-center justify-center px-6 pt-5 pb-6 border-2 border-gray-300 border-dashed rounded-xl hover:border-purple-400 transition cursor-pointer bg-gray-50">
+                            <div class="space-y-1 text-center">
+                                <i class="fas fa-cloud-upload-alt text-4xl text-gray-400 mb-2"></i>
+                                <div class="flex text-sm text-gray-600">
+                                    <span class="relative cursor-pointer bg-white rounded-md font-medium text-purple-600 hover:text-purple-500">Anexar arquivos</span>
+                                </div>
+                                <p class="text-xs text-gray-500">PNG, JPG, MP3 até 10MB</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Submit -->
+                    <div class="pt-6">
+                        <button type="submit" class="w-full purple-gradient text-white font-bold py-4 rounded-xl shadow-lg hover:shadow-2xl transform hover:-translate-y-1 transition text-lg flex items-center justify-center gap-3">
+                            <i class="fas fa-paper-plane"></i> ENVIAR DENÚNCIA COM SEGURANÇA
+                        </button>
+                        <p class="text-center text-xs text-gray-500 mt-4">Ao clicar em enviar, sua denúncia será criptografada e encaminhada de forma anônima.</p>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12 px-4 mt-20">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-4 gap-12">
+            <div class="col-span-1 md:col-span-2">
+                <div class="flex items-center gap-2 mb-6">
+                    <div class="w-8 h-8 purple-gradient rounded flex items-center justify-center text-white">
+                        <i class="fas fa-shield-heart"></i>
+                    </div>
+                    <span class="text-xl font-bold tracking-tight">VOZ SEGURA</span>
+                </div>
+                <p class="text-gray-400 max-w-sm mb-6">
+                    Uma iniciativa dedicada a dar voz àquelas que foram silenciadas. Sua informação pode interromper o ciclo da violência.
+                </p>
+                <div class="flex gap-4 text-2xl">
+                    <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-facebook"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+            
+            <div>
+                <h4 class="font-bold mb-6 text-purple-400">Links Úteis</h4>
+                <ul class="space-y-4 text-gray-400">
+                    <li><a href="#" class="hover:text-white transition">Delegacias da Mulher</a></li>
+                    <li><a href="#" class="hover:text-white transition">Lei Maria da Penha</a></li>
+                    <li><a href="#" class="hover:text-white transition">Direitos da Mulher</a></li>
+                    <li><a href="#" class="hover:text-white transition">Apoio Psicológico</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-bold mb-6 text-purple-400">Contatos de Urgência</h4>
+                <ul class="space-y-4 text-gray-400">
+                    <li class="flex items-center gap-2">
+                        <span class="bg-red-900 text-red-200 px-2 py-1 rounded text-xs font-bold">190</span> Polícia Militar
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <span class="bg-purple-900 text-purple-200 px-2 py-1 rounded text-xs font-bold">180</span> Central da Mulher
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <span class="bg-blue-900 text-blue-200 px-2 py-1 rounded text-xs font-bold">192</span> SAMU
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto border-t border-gray-800 mt-12 pt-8 text-center text-gray-500 text-sm">
+            &copy; 2024 Voz Segura. Projeto Educativo e de Conscientização Social.
+        </div>
+    </footer>
+
+    <!-- Modal de Sucesso -->
+    <div id="successModal" class="fixed inset-0 bg-black bg-opacity-60 hidden flex items-center justify-center z-[2000] p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-8 text-center shadow-2xl">
+            <div class="w-20 h-20 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-6 text-4xl">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h3 class="text-2xl font-bold text-gray-900 mb-2">Denúncia Enviada!</h3>
+            <p class="text-gray-600 mb-8">Sua denúncia foi processada e enviada com sucesso. Obrigado por sua ajuda no combate ao feminicídio.</p>
+            <button onclick="closeModal()" class="w-full bg-gray-900 text-white font-bold py-3 rounded-xl hover:bg-black transition">
+                Fechar e Limpar Sessão
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Função de Saída Rápida
+        function safeExit() {
+            // Redireciona para um site neutro como o Google ou Tempo
+            window.location.href = 'https://www.google.com/search?q=previsao+do+tempo';
+        }
+
+        // Atalho de teclado para saída rápida (Tecla ESC)
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                safeExit();
+            }
+        });
+
+        // Simulação de envio de formulário
+        const form = document.getElementById('reportForm');
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Aqui seria a lógica de envio para uma API
+            const submitBtn = form.querySelector('button[type="submit"]');
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> ENVIANDO...';
+            submitBtn.disabled = true;
+
+            setTimeout(() => {
+                document.getElementById('successModal').classList.remove('hidden');
+                form.reset();
+                submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> ENVIAR DENÚNCIA COM SEGURANÇA';
+                submitBtn.disabled = false;
+            }, 2000);
+        });
+
+        function closeModal() {
+            document.getElementById('successModal').classList.add('hidden');
+            // Dica de segurança: Limpa o estado da página
+            window.scrollTo(0,0);
+        }
+    </script>
+</body>
+</html>
